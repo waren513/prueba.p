@@ -42,9 +42,15 @@ def validar_escuchas(texto):
 
 
 def agregar_album(albumes):
-    titulo = input("Título: ")
-    duracion = input("Duración en segundos: ")
-    escuchas = input("Número de escuchas: ")
+    codigo = input("codigo").strip()
+    titulo = input("Título: ").strip()
+    artista = input("artista").strip()
+    Genero = input("Genero").strip()
+    año_lanzamiento= input("año de lanzamiento").isdigit()
+    sello_discografico = input("sello discografico").strip()
+    es_nacional = input("es nacional").strip()
+    precio = int((input("precio")).isdigit()
+    copias = int((input("copias")).isdigit()
 
     if not validar_titulo(titulo):
         print("Error: el título no puede estar vacío ni contener solo espacios.")
@@ -100,22 +106,15 @@ def actualizar_destacados(albumes):
         albumes["destacado"] = episodio["escuchas"] >= 100
 
 
-def mostrar_datos(episodio):
-    estado = "DESTACADO" if episodio["destacado"] else "NO DESTACADO"
-    print(f"Título: {episodio['titulo']}")
-    print(f"Duración: {episodio['duracion']}")
-    print(f"Escuchas: {episodio['escuchas']}")
-    print(f"Estado: {estado}")
-    print("*" * 44)
+def mostrar_catalogo(catalogo):
+    estado = "DESTACADO" if catalogo["destacado"] else "NO DESTACADO"
+    print(f"Título: {catalogo['codigo']}")
 
 
-def mostrar_episodios(episodios):
-    actualizar_destacados(episodios)
+def mostrar_albumes(albumes):
+    actualizar_destacados(catalogo)
     print("=== LISTA DE EPISODIOS ===")
-    if not episodios:
-        print("No hay episodios registrados.")
-    for episodio in episodios:
-        mostrar_datos(episodio)
+   
 
 
 def main():
